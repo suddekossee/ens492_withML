@@ -1,6 +1,6 @@
 {
-  "input_dir": "/Users/ec/Desktop/automation/hidayet/BitirmeCod/data/cwru_selected",
-  "output_dir": "/Users/ec/Desktop/automation/hidayet/BitirmeCod/outputs/cwru_selected_run",
+  "input_dir": "/Users/sudekose/Desktop/BitirmeCod/data/cwru_selected",
+  "output_dir": "/Users/sudekose/Desktop/BitirmeCod/outputs/cwru_selected_run",
   "sampling_rate_hz": 12000,
   "segment_length": 2048,
   "segment_overlap": 0.5,

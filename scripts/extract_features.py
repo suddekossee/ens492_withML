@@ -499,7 +499,7 @@ def psd_band_energy(freqs: np.ndarray, density: np.ndarray, low_hz: float, high_
         mask = (freqs >= low_hz) & (freqs < high_hz)
     if not np.any(mask):
         return 0.0
-    return float(np.trapezoid(density[mask], freqs[mask]))
+    return float(np.trapz(density[mask], freqs[mask]))
 
 
 def dominant_frequency(freqs: np.ndarray, amplitudes: np.ndarray) -> float:

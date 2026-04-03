@@ -1,6 +1,6 @@
 {
   "input_dir": "/Users/ec/Downloads/ens492",
-  "output_dir": "/Users/ec/Desktop/automation/hidayet/BitirmeCod/outputs/ens492_run",
+  "output_dir": "/Users/sudekose/Desktop/BitirmeCod/outputs/ens492_run",
   "sampling_rate_hz": 12000,
   "infer_sampling_rate": true,
   "segment_length": 2048,

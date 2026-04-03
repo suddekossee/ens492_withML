@@ -1,6 +1,6 @@
 {
   "input_dir": "/path/to/your/dataset",
-  "output_dir": "/Users/ec/Desktop/automation/hidayet/BitirmeCod/outputs/real_run",
+  "output_dir": "/Users/sudekose/Desktop/BitirmeCod/outputs/real_run",
   "sampling_rate_hz": 12000,
   "segment_length": 2048,
   "segment_overlap": 0.5,
