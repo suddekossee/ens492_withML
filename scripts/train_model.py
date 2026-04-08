@@ -9,7 +9,7 @@ import seaborn as sns
 import pandas as pd
 import numpy as np
 
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, GroupShuffleSplit
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
 from sklearn.svm import SVC
@@ -126,8 +126,15 @@ def main():
     # Feature Importance for Detection
     feature_selection_and_plotting(X_detect, y_detect, output_dir, "Binary_Detection")
     
-    # Split & Scale
-    X_train_d, X_test_d, y_train_d, y_test_d = train_test_split(X_detect, y_detect, test_size=0.2, random_state=42, stratify=y_detect)
+    # Split & Scale - FIXED DATA LEAKAGE USING GROUP SHUFFLE SPLIT
+    groups_detect = df.loc[mask_detect, 'source_basename']
+    gss = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42)
+    train_idx, test_idx = next(gss.split(X_detect, y_detect, groups=groups_detect))
+    
+    X_train_d = X_detect.iloc[train_idx]
+    X_test_d = X_detect.iloc[test_idx]
+    y_train_d = y_detect.iloc[train_idx]
+    y_test_d = y_detect.iloc[test_idx]
     scaler_d = StandardScaler()
     X_train_d_scaled = scaler_d.fit_transform(X_train_d)
     X_test_d_scaled = scaler_d.transform(X_test_d)
@@ -155,12 +162,14 @@ def main():
     # Feature Importance for Diagnosis
     feature_selection_and_plotting(X_diag_full, y_diag, output_dir, "Multi_Diagnosis")
     
-    # Some groups might have a single instance preventing stratification
-    try:
-        X_train_diag, X_test_diag, y_train_diag, y_test_diag = train_test_split(X_diag_full, y_diag, test_size=0.2, random_state=42, stratify=y_diag)
-    except ValueError:
-        print("Warning: Skipping stratification due to single sample classes in diagnosis task...")
-        X_train_diag, X_test_diag, y_train_diag, y_test_diag = train_test_split(X_diag_full, y_diag, test_size=0.2, random_state=42)
+    # Split using GroupShuffleSplit to prevent segment data leakage
+    groups_diag = df_fault['source_basename']
+    gss_diag = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42)
+    train_idx, test_idx = next(gss_diag.split(X_diag_full, y_diag, groups=groups_diag))
+    X_train_diag = X_diag_full.iloc[train_idx]
+    X_test_diag = X_diag_full.iloc[test_idx]
+    y_train_diag = y_diag.iloc[train_idx]
+    y_test_diag = y_diag.iloc[test_idx]
 
     scaler_diag = StandardScaler()
     X_train_diag_scaled = scaler_diag.fit_transform(X_train_diag)

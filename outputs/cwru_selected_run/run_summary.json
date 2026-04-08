@@ -1,8 +1,9 @@
 {
-  "config_path": "/Users/ec/Desktop/automation/hidayet/BitirmeCod/configs/cwru_selected_config.json",
-  "input_dir": "/Users/ec/Desktop/automation/hidayet/BitirmeCod/data/cwru_selected",
-  "output_dir": "/Users/ec/Desktop/automation/hidayet/BitirmeCod/outputs/cwru_selected_run",
+  "config_path": "/Users/sudekose/Desktop/BitirmeCod/configs/cwru_selected_config.json",
+  "input_dir": "/Users/sudekose/Desktop/BitirmeCod/data/cwru_selected",
+  "output_dir": "/Users/sudekose/Desktop/BitirmeCod/outputs/cwru_selected_run",
   "sampling_rate_hz": 12000,
+  "infer_sampling_rate": false,
   "segment_length": 2048,
   "segment_overlap": 0.5,
   "fault_frequencies_hz": {
@@ -15,13 +16,16 @@
   "labels": [
     "ball",
     "healthy",
-    "inner",
-    "outer"
+    "inner_race",
+    "outer_race"
   ],
   "num_time_features": 14,
   "num_frequency_features": 46,
   "num_time_frequency_features": 12,
   "has_missing_values": false,
+  "sampling_rate_counts_hz": {
+    "12000.0": 590
+  },
   "output_fault_status_counts": {
     "FAULT": 353,
     "NO_FAULT": 237
@@ -31,5 +35,9 @@
     "BALL": 118,
     "OUTER_RACE": 118,
     "INNER_RACE": 117
+  },
+  "output_bearing_type_counts": {
+    "DRIVE_END": 353,
+    "NONE": 237
   }
 }

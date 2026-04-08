@@ -1,5 +1,5 @@
 {
-  "input_dir": "/Users/ec/Downloads/ens492",
+  "input_dir": "/Users/sudekose/Downloads/ens492",
   "output_dir": "/Users/sudekose/Desktop/BitirmeCod/outputs/ens492_run",
   "sampling_rate_hz": 12000,
   "infer_sampling_rate": true,
@@ -17,9 +17,18 @@
   "harmonics": 3,
   "fault_band_half_width_hz": 5.0,
   "band_energy_hz": [
-    [0, 500],
-    [500, 2000],
-    [2000, null]
+    [
+      0,
+      500
+    ],
+    [
+      500,
+      2000
+    ],
+    [
+      2000,
+      null
+    ]
   ],
   "welch_nperseg": 1024,
   "stft_nperseg": 256,
